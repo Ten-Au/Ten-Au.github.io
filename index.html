@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stellar Portfolio | Software Engineer</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700&family=Inter:wght@300;400;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" type='text/css' href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css" />
+
+    <script>
+        // Check for file protocol
+        if (window.location.protocol === 'file:') {
+            alert('CRITICAL ERROR: You are opening this file directly. This application requires a local server to run (due to CORS security policies for ES Modules).\n\nPlease use VS Code "Live Server" or run "python -m http.server" in the project directory.');
+        }
+
+        // Global error handler for module loading failures
+        window.addEventListener('error', function (e) {
+            // Filter out resize errors which are common and harmless in Three.js
+            if (e.message && e.message.includes('ResizeObserver')) return;
+            console.error('Global Error:', e);
+        });
+    </script>
+
+    <!-- Import Map for Three.js -->
+    <script type="importmap">
+        {
+            "imports": {
+                "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+                "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+            }
+        }
+    </script>
+</head>
+
+<body>
+    <div id="canvas-container"></div>
+
+    <div id="ui-layer">
+        <nav id="hud-nav">
+            <div class="logo">Azamat.Dev</div>
+            <ul class="nav-links">
+                <li data-target="home" class="active">SYSTEM.HOME</li>
+                <li data-target="projects">SYSTEM.PROJECTS</li>
+                <li data-target="skills">SYSTEM.SKILLS</li>
+                <li data-target="contact">SYSTEM.COMMS</li>
+            </ul>
+        </nav>
+
+        <main id="content-area">
+            <!-- Dynamic content will be injected here -->
+            <section id="home" class="active-section">
+                <h1 class="glitch" data-text="WELCOME TO MY UNIVERSE">WELCOME TO MY UNIVERSE</h1>
+                <p class="subtitle">Software Engineer // Astrophysics Enthusiast</p>
+                <button id="explore-btn" class="hud-btn">INITIALIZE EXPLORATION</button>
+            </section>
+        </main>
+
+        <div id="hud-footer">
+            <div class="status-indicator">
+                <span class="blink"></span> SYSTEM ONLINE
+            </div>
+            <div class="coordinates">
+                COORD: <span id="coords">00.00.00</span>
+            </div>
+        </div>
+
+        <div id="labels-container"></div>
+    </div>
+
+    <script type="module" src="main.js"></script>
+</body>
+
+</html>
